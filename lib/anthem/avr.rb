@@ -11,7 +11,7 @@ require "anthem/avr/input"
 require "anthem/avr/profile"
 require "anthem/avr/zone"
 
-module Anthem
+module Anthem # rubocop:disable Style/OneClassPerFile
   class AVR < BaseObject
     attr_reader :inputs, :profiles, :zones
 
@@ -35,7 +35,7 @@ module Anthem
       @io = nil
     end
 
-    def set_notifier(&block) # rubocop:disable Naming/AccessorMethodName
+    def set_notifier(&block)
       @notifier = block
     end
 
@@ -439,7 +439,7 @@ module Anthem
       klass = sub_object_klass || self
       klass = Zone1 if klass == Zone && property[:zone1]
       if property[:zone]
-        klass = property[:zone] == 1 ? Zone1 : Zone
+        klass = (property[:zone] == 1) ? Zone1 : Zone
       end
 
       count = SUB_OBJECT_COUNTS[sub_object_type] || 1
@@ -571,7 +571,7 @@ module Anthem
 
         if command[0] == "!"
           error_type = command[1]
-          command = command[2..-1]
+          command = command[2..]
           case error_type
           when "E" then Anthem.logger.warn("Cannot execute command #{command} at this time")
           when "I" then Anthem.logger.error("AVR reports unrecognized command #{command}")
@@ -598,7 +598,7 @@ module Anthem
           @inputs = @inputs.dup
           inputs.insert(id - 1, Input.new(self, id))
           inputs.freeze
-          inputs[id..-1].each_with_index do |input, i|
+          inputs[id..].each_with_index do |input, i|
             input.instance_variable_set(:@index, i + 1)
           end
           @notifier&.call(nil, :insert_input, id)
@@ -632,7 +632,7 @@ module Anthem
           # for inputs, it can be multiple characters; it's okay to
           # always get both, since the next character is always a non-integer
           # and #to_i will ignore it
-          index = command[sub_object_type == "i" ? position..(position + 1) : position]
+          index = command[(sub_object_type == "i") ? position..(position + 1) : position]
           object = sub_objects[index.to_i - 1]
           # we might not have all zones defined
           next unless object
@@ -640,7 +640,7 @@ module Anthem
 
         object = zones[property[:zone] - 1] if property[:zone]
 
-        raw_value = command[property[:command].length..-1]
+        raw_value = command[property[:command].length..]
         value = case property[:datatype]
                 when :string then raw_value
                 when :boolean then raw_value.to_i == 1

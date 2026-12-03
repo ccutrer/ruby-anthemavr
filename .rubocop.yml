@@ -1,8 +1,8 @@
-require:
+plugins:
   - rubocop-performance
 
 AllCops:
-  TargetRubyVersion: 2.5
+  TargetRubyVersion: 3.3
   NewCops: enable
 
 Metrics:
@@ -21,7 +21,7 @@ Performance/MethodObjectAsBlock:
 Style/Alias:
   EnforcedStyle: prefer_alias_method
 Style/BlockDelimiters:
-  IgnoredMethods: []
+  AllowedMethods: []
 Style/DocumentDynamicEvalDefinition:
   Enabled: false
 Style/Documentation:

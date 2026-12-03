@@ -77,7 +77,7 @@ module Anthem
           homie.init do
             homie.each do |node|
               if node.id.start_with?("input") &&
-                 (starting_at.nil? || node.id[5..-1].to_i >= starting_at)
+                 (starting_at.nil? || node.id[5..].to_i >= starting_at)
                 homie.remove_node(node.id)
               end
             end
@@ -87,7 +87,7 @@ module Anthem
 
         def publish_objects(klass)
           klass_name = klass.name.split("::").last
-          objects = klass == AVR ? [avr] : avr.send(:"#{klass_name.downcase}s")
+          objects = (klass == AVR) ? [avr] : avr.send(:"#{klass_name.downcase}s")
           objects.each do |o|
             id = "#{klass_name.downcase}#{o.index unless klass == AVR}"
             name = klass_name.dup
